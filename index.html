@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>三角洲行动 · 黑潮爆破</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hide">
+    <div id="crosshair"></div>
+<div id="accstate"></div>
+<div id="holdhint"></div>
+
+    <div id="topbar">
+      <div class="tb-left"><span id="score">0 : 0</span></div>
+      <div class="tb-mid">
+        <div id="round-no">第 1 回合</div>
+        <div id="timer">1:55</div>
+        <div id="phase">购买阶段</div>
+      </div>
+      <div class="tb-right"><span id="alive"></span></div>
+    </div>
+
+    <div id="mmwrap"><canvas id="minimap" width="190" height="190"></canvas></div>
+
+    <div id="killfeed"></div>
+
+    <div id="bottom">
+      <div class="bl">
+        <div class="row"><span class="lbl">生命</span><span id="hp-val">100</span></div>
+        <div class="bar"><div id="hp-bar"></div></div>
+        <div class="row" id="ar-wrap"><span class="lbl">护甲</span><span id="ar-val">0</span></div>
+      </div>
+      <div class="bm">
+        <div id="opname">红狼 · 突击</div>
+        <div id="skillbar"></div>
+      </div>
+      <div class="br">
+        <div id="wname">G17</div>
+        <div id="ammo">17</div>
+        <div class="row"><span class="lbl">资金</span><span id="money">800</span></div>
+      </div>
+    </div>
+
+    <div id="bombwrap" class="hide">
+      <div id="bomb-label">黑潮炸弹</div>
+      <div class="bar bomb"><div id="bomb-bar"></div></div>
+      <div id="bomb-timer">50s</div>
+    </div>
+
+    <div id="progwrap" class="hide">
+      <div id="prog-label">正在安放炸弹…</div>
+      <div class="bar"><div id="prog-bar"></div></div>
+    </div>
+
+    <div id="toast" class="hide"></div>
+    <div id="hint">B 购买　Tab 计分板　F 下包/拆弹/拾取　Q E 战术道具　V 大招　Shift 静步　CapsLock 蹲/滑铲　Ctrl 卧倒　滚轮切枪</div>
+    <div id="spectate" class="hide"><div id="spectate-txt">阵亡</div></div>
+  </div>
+
+  <div id="blind"></div>
+  <div id="hurt"></div>
+  <div id="pause" class="hide"><div class="pause-box">已暂停<br><span class="dim">点击画面继续（ESC 释放鼠标）</span></div></div>
+
+  <!-- ================= 开始界面 ================= -->
+  <div id="menu">
+    <div class="menu-inner">
+      <h1>三角洲行动 · <span class="accent">黑潮爆破</span></h1>
+      <div class="sub">DELTA FORCE · BLACK TIDE DETONATION　|　5v5 回合制爆破 · 官方规则还原</div>
+
+      <div class="sec-title">当前段位</div>
+      <div id="menu-rank" class="info"></div>
+
+      <div class="sec-title">音效</div>
+      <div id="menu-sfx" class="info"></div>
+
+      <div class="sec-title">选择地图</div>
+      <div id="menu-maps" class="cards"></div>
+      <div id="menu-mapinfo" class="info"></div>
+
+      <div class="sec-title">选择干员（同队不可重复，选定后本局不可更换）</div>
+      <div id="menu-ops" class="ops"></div>
+      <div id="menu-opinfo" class="info"></div>
+
+      <div class="sec-title">战术改装（局外预设 · 进入对局后不能再改）</div>
+      <div id="menu-loadout" class="info"></div>
+      <button id="btn-loadout" class="ghost">打 开 改 枪 台</button>
+      <div class="dim small">改枪只能在开局前完成。对局内购买阶段只能按这里预设好的方案买，不能再调整配件。</div>
+
+      <div id="menu-rules" class="rules"></div>
+      <button id="btn-start">进 入 战 场</button>
+      <div class="dim small">鼠标：左键射击 · 右键开镜 · 移动鼠标瞄准 · 滚轮切枪<br>移动：WASD · 空格跳跃 · Shift 静步（完全无声）· CapsLock 蹲/滑铲 · Ctrl 卧倒<br>战斗：R 换弹 · 1/2 直选武器 · 滚轮循环切枪<br>道具：Q/E 战术道具 · V 大招 · F 下包/拆弹/拾取/滑索<br>界面：B 购买 · Tab 计分板<br>建议在全屏电脑浏览器中游玩</div>
+    </div>
+  </div>
+
+  <!-- ================= 战术改装台（开局前） ================= -->
+  <div id="loadout" class="hide">
+    <div class="menu-inner">
+      <h2>战术改装台</h2>
+      <div class="sub">局外预设 · 保存后带入对局 · 进入对局后不能再改配件</div>
+      <div id="lo-name" class="info"></div>
+      <div class="sec-title">选择武器</div>
+      <div id="lo-weapons"></div>
+      <div class="sec-title">改装配件（点击切换）</div>
+      <div id="lo-attach"></div>
+      <div id="lo-budget" class="info"></div>
+      <button id="btn-lo-close">保 存 并 返 回</button>
+    </div>
+  </div>
+
+  <!-- ================= 购买菜单 ================= -->
+  <div id="buy" class="hide">
+    <div class="buy-inner">
+      <div class="buy-head">
+        <span>局内购买 · 改装</span>
+        <span>资金 <b id="buy-money">800</b></span>
+        <span class="dim">购买阶段 30 秒</span>
+        <button id="buy-close">关闭（B）</button>
+      </div>
+      <div class="buy-cols">
+        <div class="col">
+          <div class="col-t">武器</div>
+          <div id="buy-weapons"></div>
+        </div>
+        <div class="col">
+          <div class="col-t">局内爆改（配件）</div>
+          <div id="buy-attach"></div>
+          <div class="selrow"><span id="buy-selected">—</span></div>
+          <div class="selrow"><span id="buy-budget"></span></div>
+          <div class="warn" id="buy-warn"></div>
+          <div class="btns">
+            <button id="buy-primary">购买为主武器</button>
+            <button id="buy-secondary">购买为副武器</button>
+          </div>
+          <div class="col-t mt">护甲</div>
+          <div class="btns">
+            <button id="buy-armor">护甲 600</button>
+            <button id="buy-helm">头盔+护甲 1000</button>
+          </div>
+          <div class="col-t mt">投掷道具</div>
+          <div id="buy-util" class="buy-row"></div>
+        </div>
+        <div class="col">
+          <div class="col-t">当前装备</div>
+          <div id="buy-armor-warn" class="armor-warn"></div>
+<div id="buy-equipped"></div>
+          <div class="col-t mt">干员技能</div>
+          <div id="buy-skills"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 计分板 ================= -->
+  <div id="scoreboard" class="hide">
+    <div class="sb-inner">
+      <div class="sb-head"><span>干员</span><span>队员</span><span>K/D</span><span>伤害</span><span>资金</span><span>大招</span></div>
+      <div id="sb-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= 结算 ================= -->
+  <div id="roundend" class="hide">
+    <div class="re-inner">
+      <div id="re-title">回合胜利</div>
+      <div id="re-reason"></div>
+      <div class="big" id="re-score">0 : 0</div>
+    </div>
+  </div>
+  <div id="matchend" class="hide">
+    <div class="me-inner">
+      <div id="me-title">胜利</div>
+      <div class="big" id="me-score">9 : 0</div>
+      <div id="me-rank" class="info"></div>
+      <div id="me-ai" class="dim small"></div>
+      <button id="btn-again">再来一局</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/data.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/match.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

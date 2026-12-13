@@ -1,0 +1,97 @@
+{
+  "_说明": "真实枪声资源清单。全部 CC0 / 公有领域，可商用、无需署名。运行 tools/fetch_sfx.py 自动下载，或按 url 手工下载后按 path 放好。程序内置合成音为 fallback，缺文件时自动回退。",
+  "_授权注意": "qubodup 的音源为美国政府视频（公有领域），作者标注 CC0 但建议保留来源链接。pixabay 为 Pixabay Content License（免费商用、无需署名）。bigsoundbank 全站 CC0。",
+  "_已排除": [
+    "Beck15 - 9mm machine gun firing (fs514986) —— CC BY 4.0，需署名",
+    "CGEffex - Heavy machine gun (fs101961) —— CC BY 4.0，需署名",
+    "CGEffex - Huge Explosion (fs93834) —— CC BY-NC 4.0，禁止商用",
+    "stintx - GunShot.04 (fs107621) —— Sampling+，条款模糊"
+  ],
+
+  "groups": {
+    "pistol": {
+      "_对应游戏枪械": "G17 / QSZ92G / 93R / G18 / M1911 / 沙漠之鹰",
+      "files": [
+        { "path": "pistol/pistol_357_01.ogg", "url": "https://www.bigsoundbank.com/upload_mp3/sons/0438.mp3", "src": "BigSoundBank #438", "desc": ".357 Magnum 9mm 单发 · 录音棚 · 立体声 44.1kHz", "license": "CC0" },
+        { "path": "pistol/pistol_22mag_01.ogg", "url": "https://freesound.org/data/previews/427/427594_6329214-lq.ogg", "src": "Freesound michorvath #427594", "desc": ".22 Magnum 手枪 · 清晰", "license": "CC0" },
+        { "path": "pistol/pistol_9mm_close_01.ogg", "url": "https://freesound.org/data/previews/377/377786_6865349-lq.ogg", "src": "Freesound johanwestling #377786", "desc": "9mm 近距离单发（含 .22/7.5mm）", "license": "CC0" },
+        { "path": "pistol/pistol_9mm_15m_01.ogg", "url": "https://freesound.org/data/previews/377/377789_6865352-lq.ogg", "src": "Freesound johanwestling #377789", "desc": "9mm 15米外 · 做距离衰减参考", "license": "CC0" },
+        { "path": "pistol/pistol_synth2_01.ogg", "url": "https://freesound.org/data/previews/844/844540_16139343-lq.ogg", "src": "Freesound synth2 #844540", "desc": "通用 9mm 手枪", "license": "CC0" },
+        { "path": "pistol/pistol_indoor_01.ogg", "url": "https://freesound.org/data/previews/107/107621_102586-lq.ogg", "src": "Freesound (9mm 室内)", "desc": "9mm 室内（洗手间）· 室内感强", "license": "CC0" }
+      ]
+    },
+
+    "revolver": {
+      "_对应游戏枪械": ".357 左轮",
+      "files": [
+        { "path": "revolver/revolver_01.ogg", "url": "https://freesound.org/data/previews/541/541818_10681971-lq.ogg", "src": "Freesound Nox_Sound #541818", "desc": "左轮连发 · 立体声", "license": "CC0" }
+      ]
+    },
+
+    "smg": {
+      "_对应游戏枪械": "MP5 / SMG45 / Vector / 汤姆逊 / MP7",
+      "files": [
+        { "path": "smg/smg_9mm_mg_01.ogg", "url": "https://freesound.org/data/previews/514/514986_9058609-lq.ogg", "src": "Freesound (9mm 冲锋枪)", "desc": "9mm 连发", "license": "CC0" },
+        { "path": "smg/smg_machine_001_01.ogg", "url": "https://freesound.org/data/previews/212/212600_3524389-lq.ogg", "src": "Freesound pgi #212600", "desc": "Machine Gun 001 三连发", "license": "CC0" },
+        { "path": "smg/smg_assault_01.ogg", "url": "https://freesound.org/data/previews/347/347591_5123451-lq.ogg", "src": "Freesound NicJonesAudio #347591", "desc": "Assault Rifle 1 · 通用自动武器", "license": "CC0" },
+        { "path": "smg/smg_layered_01.ogg", "url": "https://freesound.org/data/previews/263/263513_4731280-lq.ogg", "src": "Freesound wadaltmon #263513", "desc": "AR15 多段（含机械声）", "license": "CC0" }
+      ]
+    },
+
+    "rifle": {
+      "_对应游戏枪械": "M4A1 / AKM / AUG / SCAR-H / KC17 / MDR / QBZ95-1 / 勇士 / K437 / AS Val / MK4",
+      "files": [
+        { "path": "rifle/rifle_ak47_01.ogg", "url": "https://freesound.org/data/previews/184/184750_3208785-lq.ogg", "src": "Freesound qubodup #184750", "desc": "AK-47 靶场（美军方视频提取·公有领域）", "license": "CC0" },
+        { "path": "rifle/rifle_ak47_close_01.ogg", "url": "https://freesound.org/data/previews/136/136399_2408393-lq.ogg", "src": "Freesound felix.blume #136399", "desc": "AK47 露天靶场近距离 · 有风", "license": "CC0" },
+        { "path": "rifle/rifle_ak47_street_01.ogg", "url": "https://freesound.org/data/previews/203/203315_3732727-lq.ogg", "src": "Freesound TB0Y298 #203315", "desc": "AK47 单发 · 带街头回声（贴合巷战）", "license": "CC0" },
+        { "path": "rifle/rifle_semiauto_01.ogg", "url": "https://freesound.org/data/previews/421/421416_7404162-lq.ogg", "src": "Freesound SuperPhat", "desc": "半自动步枪分层（SKS+AK47+Uzi，含枪机抛壳）", "license": "CC0" },
+        { "path": "rifle/rifle_single_42.ogg", "url": "https://cdn.pixabay.com/audio/2022/08/05/audio_4b1a37ee9c.mp3", "src": "Pixabay Single Gunshot 4.2", "desc": "单发步枪 · 干净", "license": "Pixabay" },
+        { "path": "rifle/rifle_single_52.ogg", "url": "https://cdn.pixabay.com/audio/2022/08/05/audio_1ee4b6b8ba.mp3", "src": "Pixabay Single Gunshot 5.2", "desc": "单发步枪 · 变体", "license": "Pixabay" }
+      ]
+    },
+
+    "sniper": {
+      "_对应游戏枪械": "M700 / AWM / M82 / SR-25 / SP-25 / SKS / M72",
+      "files": [
+        { "path": "sniper/sniper_m2010_01.ogg", "url": "https://freesound.org/data/previews/855/855606_15990319-lq.ogg", "src": "Freesound qubodup #855606", "desc": "M2010 ESR 狙击（国民警卫队锦标赛实录）", "license": "CC0" },
+        { "path": "sniper/sniper_m2010_03.ogg", "url": "https://freesound.org/data/previews/855/855608_15990321-lq.ogg", "src": "Freesound qubodup #855608", "desc": "M2010 ESR 野外", "license": "CC0" },
+        { "path": "sniper/sniper_fire_01.ogg", "url": "https://freesound.org/data/previews/182/182790_3208657-lq.ogg", "src": "Freesound qubodup #182790", "desc": "狙击连发 · 6.1s 立体声", "license": "CC0" },
+        { "path": "sniper/sniper_soldier_01.ogg", "url": "https://freesound.org/data/previews/182/182051_3208521-lq.ogg", "src": "Freesound qubodup #182051", "desc": "士兵训练单发", "license": "CC0" },
+        { "path": "sniper/sniper_pixabay_01.ogg", "url": "https://cdn.pixabay.com/audio/2024/03/26/audio_9e5a6b0e3f.mp3", "src": "Pixabay Sniper Rifle", "desc": "狙击步枪 · 干净", "license": "Pixabay" }
+      ]
+    },
+
+    "shotgun": {
+      "_对应游戏枪械": "S12K / FS-12",
+      "files": [
+        { "path": "shotgun/shotgun_skeet_01.ogg", "url": "https://bigsoundbank.com/upload_mp3/sons/0532.mp3", "src": "BigSoundBank #532", "desc": "飞碟射击 5 发 · 平原回声 · 48kHz", "license": "CC0" },
+        { "path": "shotgun/shotgun_winchester_01.ogg", "url": "https://bigsoundbank.com/upload_mp3/sons/0397.mp3", "src": "BigSoundBank #397", "desc": "Winchester Magnum XTR · 立体声 44.1kHz", "license": "CC0" },
+        { "path": "shotgun/shotgun_clay_01.ogg", "url": "https://bigsoundbank.com/upload_mp3/sons/2854.mp3", "src": "BigSoundBank #2854", "desc": "飞靶射击 · 24bit · Tascam DR-40", "license": "CC0" },
+        { "path": "shotgun/shotgun_lilmati_01.ogg", "url": "https://freesound.org/data/previews/473/473846_8849222-lq.ogg", "src": "Freesound LilMati #473846", "desc": "Shotgun Shot 03", "license": "CC0" }
+      ]
+    },
+
+    "lmg": {
+      "_对应游戏枪械": "PKM",
+      "files": [
+        { "path": "lmg/lmg_50cal_01.ogg", "url": "https://freesound.org/data/previews/239/239138_4032949-lq.ogg", "src": "Freesound qubodup #239138", "desc": "50 Cal 机枪点射/连发", "license": "CC0" },
+        { "path": "lmg/lmg_burst_01.ogg", "url": "https://freesound.org/data/previews/482/482121_9063175-lq.ogg", "src": "Freesound qubodup #482121", "desc": "Machine Gun Burst", "license": "CC0" },
+        { "path": "lmg/lmg_burst_clean_01.ogg", "url": "https://freesound.org/data/previews/482/482122_9063177-lq.ogg", "src": "Freesound qubodup #482122", "desc": "Clean Machine Gun Burst", "license": "CC0" },
+        { "path": "lmg/lmg_loop_10.ogg", "url": "https://freesound.org/data/previews/212/212608_3524393-lq.ogg", "src": "Freesound pgi #212608", "desc": "10 发连发循环", "license": "CC0" }
+      ]
+    },
+
+    "mech": {
+      "_用途": "上膛 / 换弹 / 空仓击发 / 跳弹 / 弹壳落地",
+      "files": [
+        { "path": "mech/mech_cock_hammer.ogg", "url": "https://bigsoundbank.com/upload_mp3/sons/1993.mp3", "src": "BigSoundBank #1993", "desc": "手枪扳击锤", "license": "CC0" },
+        { "path": "mech/mech_cock_3.ogg", "url": "https://bigsoundbank.com/upload_mp3/sons/1986.mp3", "src": "BigSoundBank #1986", "desc": "手枪后拉套筒 · Neumann KM184 · 24bit", "license": "CC0" },
+        { "path": "mech/mech_reload_pistol.ogg", "url": "https://freesound.org/data/previews/432/432139_7015345-lq.ogg", "src": "Freesound MaximBomba #432139", "desc": "手枪换弹（Beretta/Glock/M1911 混合）", "license": "CC0" },
+        { "path": "mech/mech_reload_mag.ogg", "url": "https://freesound.org/data/previews/363/363167_6475291-lq.ogg", "src": "Freesound SamsterBirdies #363167", "desc": "弹匣更换", "license": "CC0" },
+        { "path": "mech/mech_dryfire.ogg", "url": "https://freesound.org/data/previews/674/674568_12234257-lq.ogg", "src": "Freesound seroutonin #674568", "desc": "9mm 空仓击发", "license": "CC0" },
+        { "path": "mech/mech_ricochet.ogg", "url": "https://freesound.org/data/previews/213/213925_3927050-lq.ogg", "src": "Freesound Diboz #213925", "desc": "跳弹", "license": "CC0" },
+        { "path": "mech/mech_ar15_01.ogg", "url": "https://freesound.org/data/previews/263/263513_4731280-lq.ogg", "src": "Freesound wadaltmon #263513", "desc": "AR15 拉机柄 / 空仓挂机", "license": "CC0" }
+      ]
+    }
+  }
+}
